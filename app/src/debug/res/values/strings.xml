@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Versão de teste (fork do Adriano): aparece com outro nome e instala ao lado do xnotes normal -->
+    <string name="app_name" translatable="false">xnotes teste</string>
+</resources>

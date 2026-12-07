@@ -59,6 +59,14 @@ android {
     }
 
     signingConfigs {
+        // Chave de teste fixa, no repositório: todo APK de teste gerado pelo GitHub Actions
+        // sai com a mesma assinatura, então instala por cima do anterior sem desinstalar.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = file(keystoreProperties.getProperty("storeFile"))
