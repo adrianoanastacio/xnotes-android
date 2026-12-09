@@ -3347,6 +3347,7 @@ class Editor(context: Context, val pane: Pane = Pane.PRIMARY) : ToolPopupHost, S
     }
 
     private fun refreshView() {
+        com.xnotes.live.LiveLink.attach(liveSource) // a nota que está à frente é a que vai para o PC
         if (editingTable != null || tableMenu != null) tableChromeTick++
         followNotePeek()
         if (!canvasTouched) settlePdfTextMenu()
@@ -3634,6 +3635,24 @@ class Editor(context: Context, val pane: Pane = Pane.PRIMARY) : ToolPopupHost, S
     private fun exportFootprint(doc: Document, page: Page): com.xnotes.core.geometry.Rect {
         val i = page.insets(doc)
         return com.xnotes.core.geometry.Rect(-i.left, -i.top, i.left + page.width + i.right, i.top + page.height + i.bottom)
+    }
+
+    // --- Transmitir para o PC (com.xnotes.live.LiveLink): o que a nota aberta oferece ---
+    internal val liveSource = object : com.xnotes.live.LiveLink.Source {
+        override fun liveVersion(): Int = contentVersion
+        override fun liveTitle(): String = state.document.displayName ?: state.document.title
+        override fun livePageCount(): Int = state.document.pages.size
+        override fun liveCurrentPage(): Int = state.currentPageIndex()
+        override fun livePageJson(index: Int, imageKey: (java.io.File) -> String): String? {
+            val page = state.document.pages.getOrNull(index) ?: return null
+            return codec.livePageJson(page) { imageKey(it.image.file) }
+        }
+        override fun liveImages(index: Int): List<java.io.File> =
+            state.document.pages.getOrNull(index)?.items?.filterIsInstance<com.xnotes.core.model.ImageItem>()?.map { it.image.file }.orEmpty()
+        override fun liveDocJson(): String = codec.liveDocJson(state.document)
+        override fun livePdfPage(index: Int): Int? = state.document.pages.getOrNull(index)?.pdfPage
+        override fun livePdfFile(): java.io.File? = state.document.pdfFile
+        override fun liveStrokeJson(stroke: com.xnotes.core.model.Stroke): String = codec.liveStrokeJson(stroke)
     }
 
     private fun refreshContent() {

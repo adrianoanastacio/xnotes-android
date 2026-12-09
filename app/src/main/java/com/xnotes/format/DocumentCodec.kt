@@ -373,6 +373,36 @@ class DocumentCodec(
         j.endObject()
     }
 
+    // --- Transmitir para o PC (ver com.xnotes.live.LiveLink): o mesmo JSON do manifest, uma página por vez ---
+
+    /** [page] como no manifest; cada imagem leva no lugar do asset a chave que [imageKey] dá (os bytes vão à parte). */
+    internal fun livePageJson(page: Page, imageKey: (ImageItem) -> String): String {
+        val out = java.io.StringWriter()
+        val assets = page.items.filterIsInstance<ImageItem>().map { imageKey(it) to it.image.file }
+        writePage(JsonWrite(out), page, assets, intArrayOf(0), emptyList(), intArrayOf(0))
+        return out.toString()
+    }
+
+    /** O que vale para o documento todo: dpi, estilo e margens padrão. */
+    internal fun liveDocJson(doc: Document): String {
+        val out = java.io.StringWriter()
+        val j = JsonWrite(out)
+        j.beginObject()
+        j.name("dpi").value(doc.dpi)
+        j.name("has_pdf").value(doc.pdfFile != null)
+        writeStyle(j, doc.style)
+        writeMargins(j, doc.margins)
+        j.endObject()
+        return out.toString()
+    }
+
+    /** Um traço como no manifest (o traço ainda sob a caneta, para o PC desenhar enquanto se escreve). */
+    internal fun liveStrokeJson(s: Stroke): String {
+        val out = java.io.StringWriter()
+        writeStroke(JsonWrite(out), s)
+        return out.toString()
+    }
+
     /** The room Insert space opened on a page, written only when there is some. */
     private fun writeRooms(j: JsonWrite, rooms: List<Room>) {
         if (rooms.isEmpty()) return

@@ -320,7 +320,10 @@ class InteractionController(
         get() = liveStrokeField
         set(value) {
             liveStrokeField = value
-            if (value == null) frontInk?.abandon()
+            if (value == null) {
+                frontInk?.abandon()
+                com.xnotes.live.LiveLink.wetEnd()
+            }
         }
     private var strokePageIndex: Int? = null
 
@@ -1436,6 +1439,7 @@ class InteractionController(
             if (drawingIsStylus) e.getPressure(idx).toDouble() else 1.0, e.eventTime, force = false,
         )
         frontInk?.wet(liveStroke, strokePageIndex)
+        com.xnotes.live.LiveLink.wet(liveStroke, strokePageIndex) // Transmitir para o PC: o traço enquanto é escrito
         requestRender()
     }
 

@@ -210,6 +210,14 @@ private fun ColumnScope.HomePage(editor: Editor, fullscreen: Boolean, onToggleFu
         }
         NavRow(stringResource(R.string.title_view), viewSubtitle(editor), onClick = { go(NotePage.VIEW) }) { ViewPreview(vs.mode) }
     }
+    PanelGap()
+    // Transmitir para o PC: a nota aparece ao vivo no Leitor de Questões, pelo cabo USB.
+    PanelCard(padding = PaddingValues(vertical = 2.dp)) {
+        PanelSwitch("Transmitir para o PC", com.xnotes.live.LiveLink.enabled) { com.xnotes.live.LiveLink.setEnabled(it) }
+        if (com.xnotes.live.LiveLink.enabled) {
+            PanelCaption(com.xnotes.live.LiveLink.status)
+        }
+    }
 }
 
 /** What the Full screen tile says under its name: its key where there is a keyboard, else whether it is on. */
