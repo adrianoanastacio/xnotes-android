@@ -87,7 +87,7 @@ object LiveLink {
     private var wetId = 0
     private var wetSent = 0
 
-    fun setEnabled(on: Boolean) {
+    fun ligar(on: Boolean) {
         if (on == enabled) return
         enabled = on
         if (on) {

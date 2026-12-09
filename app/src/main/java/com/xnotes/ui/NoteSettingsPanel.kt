@@ -213,7 +213,7 @@ private fun ColumnScope.HomePage(editor: Editor, fullscreen: Boolean, onToggleFu
     PanelGap()
     // Transmitir para o PC: a nota aparece ao vivo no Leitor de Questões, pelo cabo USB.
     PanelCard(padding = PaddingValues(vertical = 2.dp)) {
-        PanelSwitch("Transmitir para o PC", com.xnotes.live.LiveLink.enabled) { com.xnotes.live.LiveLink.setEnabled(it) }
+        PanelSwitch("Transmitir para o PC", com.xnotes.live.LiveLink.enabled) { com.xnotes.live.LiveLink.ligar(it) }
         if (com.xnotes.live.LiveLink.enabled) {
             PanelCaption(com.xnotes.live.LiveLink.status)
         }
